@@ -178,9 +178,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         showMessage('Redirecting to Google...', 'success');
 
-        const redirectUrl = window.location.hostname.includes('netlify.app')
-          ? 'https://tangy-commission-website.netlify.app/index.html'
-          : `${window.location.origin}/index.html`;
+        const redirectUrl = new URL('index.html', window.location.href).href;
 
         const { error } = await supabaseClient.auth.signInWithOAuth({
           provider: 'google',
