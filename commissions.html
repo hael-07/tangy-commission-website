@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tangy's Website - Commissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #avatarCircle {
+      overflow: hidden;
+    }
+    #avatarCircle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+  </style>
+
+  <script>
+    const hasOAuthCallback =
+      window.location.hash.includes('access_token') ||
+      window.location.search.includes('code=') ||
+      window.location.search.includes('error=');
+    if (sessionStorage.getItem('isLoggedIn') !== 'true' && !hasOAuthCallback) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body class="home-page commissions-page">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="images/sonaIcon.png" alt="Tangy's Logo" class="brand-logo" />
+      <span class="brand-name">TANGY'S<br>WEBSITE</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="portfolio.html">PORTFOLIO</a>
+      <a href="commissions.html" class="active">COMMISSIONS</a>
+      <a href="#contacts">CONTACTS</a>
+    </nav>
+
+    <div class="user-menu-container">
+      <div class="user-profile" id="userProfile" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">
+        <span class="username-display" id="displayUsername">USER</span>
+        <div class="avatar-circle" id="avatarCircle">
+          <span id="avatarInitial">U</span>
+        </div>
+      </div>
+
+      <div class="user-dropdown" id="userDropdown">
+        <a href="profile.html" class="dropdown-item">ACCOUNT</a>
+        <button type="button" class="dropdown-item logout-item" id="logoutBtn">LOGOUT</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <img
+      src="images/peak.png"
+      data-light-src="images/peak.png"
+      data-dark-src="images/tsukasa.png"
+      alt="Commissions Hero Illustration"
+      class="hero-image"
+      id="commissionsHeroImg"
+    />
+    <div class="hero-text-center">
+      <h1>COMMISSIONS</h1>
+      <p class="hero-subtitle-orange">HIRE AN ARTIST!</p>
+    </div>
+  </section>
+
+  <main class="commissions-section">
+    <div class="terms-card">
+      <h2 class="terms-title">TERMS OF<br>SERVICES</h2>
+
+      <div class="terms-scroll-box">
+        <p class="terms-intro">
+          This contract applies to the artist further called <strong>Seller</strong> and person or institution further called <strong>Customer</strong> purchasing from Seller a work of art further called <strong>Product</strong>. By ordering Product from the Seller the Customer agrees to the following terms and conditions:
+        </p>
+        <br>
+        <h3 class="terms-heading">PAYMENTS</h3>
+        <br>
+        <ul class="terms-list">
+          <li>Customer agrees to pay the due amount upfront for any orders of value lower or equal to 100.00 USD.</li>
+          <li>On orders above 100.00 USD customer agrees to pay half the invoice total upfront. The other half has to be paid on approval of the initial sketch.</li>
+          <li>Any other payment schedule has to be mutually agreed before work on the Product commences.</li>
+          <li>Customer accepts that work on the Product will not commence until payment has been received by Seller according to the above schedule.</li>
+          <li>Certain types of work do not allow for a split payment. In such cases customer will be informed about this and will be asked to agree on a different payment schedule, before any work can commence.</li>
+        </ul>
+        <br>
+        <h3 class="terms-heading">PRODUCT DELIVERY</h3>
+        <br>
+        <ul class="terms-list">
+          <li>Customer agrees that Product will be delivered digitally to email address provided by Customer, after the final payment has been received by the Seller.</li>
+          <li>It is sole responsibility of Customer to propose delivery method which works for both parties. Seller cannot be held accountable for Customer's loss of access to the delivery method, loss of delivered files, impediments such as spam filters or any other technical obstacles outside responsibility of the Seller.</li>
+          <li>Upon delivery of the product, it is the Customer's responsibility to store it properly. Loss of product due to negligence will not be reimbursed by the Seller. Seller can not guarantee that the original copy of the product will be available in the case that the Customer lost their files.</li>
+        </ul>
+        <br>
+        <h3 class="terms-heading">REVISIONS</h3>
+        <br>
+        <ul class="terms-list">
+          <li>Customer has the right to 3 complete revisions in the sketching phase.</li>
+          <li>Customer has right to a reasonable amount of minor edits after completion, such as changing an eye colour or fixing a small detail, up to an additional 10% of the total time spent on creating the originally delivered Product. Any requests above that, however minor, will require a prior mutual agreement and will result in a proportional increase of order value. Any such increase will be invoiced separately. Work on any such excessive requests will not commence until the payment for the additional invoice(s) has been received.</li>
+        </ul>
+        <br>
+        <h3 class="terms-heading">CURRENCY CONVERSIONS</h3>
+        <br>
+        <ul class="terms-list">
+          <li>Customer agrees to pay the total amount specified in US Dollars.</li>
+          <li>It is the sole responsibility of Customer to bear any currency conversion costs, bank transfer fees, payment provider service fees and any other costs involved in transferring funds to the Seller.</li>
+          <li>Payment is considered as received and completed only when total amount received on Seller's PayPal account is equal to the invoice amount in US Dollars.</li>
+        </ul>
+        <br>
+        <h3 class="terms-heading">REFUND POLICY</h3>
+        <br>
+        <ul class="terms-list">
+          <li>Customer has right to request a full refund if there's been no progress for two consecutive months, or when Product has not been completed within four months. Refund conditions for commissions which require more work must be agreed separately, before the work commences. These provisions exclude work interruptions caused by unforeseen circumstances such as illness, accident or any other credibly documented reason for interruption of work.</li>
+          <li>Customer obliges to contact the Seller in a fast and responsive manner, responding swiftly to any requests for comments, clarifications, opinions, validation of progress etc. Lack of timely communication on behalf of Customer will be recognized as implicit approval of all work progress and current state of the Product.</li>
+        </ul>
+        <br>
+        <h3 class="terms-heading">PERSONAL AND COMMERCIAL USE</h3>
+        <br>
+        <ul class="terms-list">
+          <li>The Product received by Customer is for personal use. Any use of the Product for commercial purposes, reselling it, reproduction or publishing for reasons other than personal purposes has to be approved beforehand by the Seller. This will require a separate agreement between Customer and Seller defining exact conditions and financial implications of such use of the Product.</li>
+          <li>Customer does not hold the right to use the product in any blockchain-related technology, including NFTs, cryptocurrency, or future inventions in the space.</li>
+          <li>In addition, Customer does not hold the right to use the product for AI datasets or for AI tools and any present or future inventions in the space.</li>
+        </ul>
+        <br>
+        <h3 class="terms-heading">CANCELLATIONS</h3>
+        <br>
+        <ul class="terms-list">
+          <li>Seller reserves every right to refuse or cancel any order, under condition of full refund, without giving reasons to Customer.</li>
+          <li>Any disrespectful behaviour will not be tolerated and may result in a cancellation of the order. Customer will receive full or partial refund depending on amount of work completed. Seller will have full right to refuse any service to the Customer in the future.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <section class="pricing-section">
+    <div class="pricing-pill-wrapper">
+      <h2 class="pricing-pill">FULLY-RENDERED COMMISSIONS</h2>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-visual">
+        <div class="price-visual">
+          <img
+            src="images/fullBody.png"
+            data-light-src="images/fullBody.png"
+            data-dark-src="images/fullBody2.png"
+            alt="Commission Pricing Chart Character"
+            class="model-art"
+            id="pricingModelImg"
+          />
+        </div>
+
+        <div class="price-marker marker-bust">
+          <span class="tier-name">BUST</span>
+          <span class="tier-price">$30</span>
+        </div>
+
+        <div class="price-marker marker-half">
+          <span class="tier-name">HALF-BODY</span>
+          <span class="tier-price">$50</span>
+        </div>
+
+        <div class="price-marker marker-full">
+          <span class="tier-name">FULL-BODY</span>
+          <span class="tier-price">$70</span>
+        </div>
+      </div>
+
+      <div class="rules-column">
+        <div class="rules-top-row">
+          <div class="info-box">
+            <h3>DO's</h3>
+            <ul>
+              <li>Character design</li>
+              <li>Fanarts</li>
+              <li>Ship Art</li>
+              <li>Light Gore</li>
+              <li>Humanoids</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h3>DONT's</h3>
+            <ul>
+              <li>NSFW</li>
+              <li>Problematic Art</li>
+              <li>Mechas</li>
+              <li>Furry Art</li>
+              <li>Mimicking a different artstyle</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-box more-info-box">
+          <h3>MORE INFO</h3>
+          <ul>
+            <li>First come, first serve</li>
+            <li>All pieces are rendered</li>
+            <li>+75% for additional character</li>
+            <li>+80% for scenic background</li>
+            <li>No refunds, unless the commission has not progressed for two consecutive months</li>
+            <li>Rush orders will increase the price of the commission.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="commission-cta-banner">
+    <a href="https://forms.gle/BCdwEJf92TzRvDki6" target="_blank" rel="noopener" class="commission-cta-btn">
+      COMMISSION ME NOW!
+    </a>
+  </section>
+
+  <section class="contact-cta-section" id="contacts">
+    <h2 class="contact-cta-title">CONTACT ME HERE!</h2>
+
+    <div class="contact-cta-icons">
+      <a href="https://discord.com" target="_blank" rel="noopener" aria-label="Discord">
+        <img src="images/discord.png" alt="Discord" />
+      </a>
+      <a href="https://x.com" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <img src="images/twitter.png" alt="X" />
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="images/insta.png" alt="Instagram" />
+      </a>
+      <a href="mailto:tangyqdivine@gmail.com" aria-label="Email">
+        <img src="images/gmail.png" alt="Gmail" />
+      </a>
+    </div>
+  </section>
+
+  <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+    🌙
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tangy's Website - Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allerta&family=Caprasimo&family=Darumadrop+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #avatarCircle {
+      overflow: hidden;
+    }
+    #avatarCircle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+  </style>
+
+  <script>
+    const hasOAuthCallback =
+      window.location.hash.includes('access_token') ||
+      window.location.search.includes('code=') ||
+      window.location.search.includes('error=');
+    if (sessionStorage.getItem('isLoggedIn') !== 'true' && !hasOAuthCallback) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body class="home-page portfolio-page">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="images/sonaIcon.png" alt="Tangy's Logo" class="brand-logo" />
+      <span class="brand-name">TANGY'S<br>WEBSITE</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="portfolio.html" class="active">PORTFOLIO</a>
+      <a href="commissions.html">COMMISSIONS</a>
+      <a href="commissions.html#contacts">CONTACTS</a>
+    </nav>
+
+    <div class="user-menu-container">
+      <div class="user-profile" id="userProfile" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">
+        <span class="username-display" id="displayUsername">USER</span>
+        <div class="avatar-circle" id="avatarCircle">
+          <span id="avatarInitial">U</span>
+        </div>
+      </div>
+
+      <div class="user-dropdown" id="userDropdown">
+        <a href="profile.html" class="dropdown-item">ACCOUNT</a>
+        <button type="button" class="dropdown-item logout-item" id="logoutBtn">LOGOUT</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <img
+      src="images/@bondrood's coms.png"
+      data-light-src="images/@bondrood's coms.png"
+      data-dark-src="images/kleinmywife.png"
+      alt="Portfolio Hero Artwork"
+      class="hero-image"
+      id="portfolioHeroImg"
+    />
+    <div class="hero-text-left">
+      <h1>PORTFOLIO</h1>
+      <p class="hero-subtitle">AN ARTIST'S GALLERY</p>
+    </div>
+  </section>
+
+  <main class="portfolio-gallery-section">
+    <div class="category-tabs">
+      <button class="cat-pill active" data-category="character">
+        CHARACTER<br>ILLUSTRATIONS
+      </button>
+      <button class="cat-pill" data-category="scenic">
+        SCENIC<br>ILLUSTRATIONS
+      </button>
+      <button class="cat-pill" data-category="commissioned">
+        COMMISSIONED<br>ILLUSTRATIONS
+      </button>
+    </div>
+
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow prev-arrow" id="prevBtn" aria-label="Previous artwork">
+        &#9664;
+      </button>
+
+      <div class="carousel-stage">
+        <div class="carousel-card side-card prev-card" id="prevCard">
+          <img src="" alt="Previous artwork preview" id="prevImg" />
+        </div>
+
+        <div class="carousel-card active-card" id="activeCard">
+          <img src="" alt="Featured artwork" id="activeImg" />
+        </div>
+
+        <div class="carousel-card side-card next-card" id="nextCard">
+          <img src="" alt="Next artwork preview" id="nextImg" />
+        </div>
+      </div>
+
+      <button class="carousel-arrow next-arrow" id="nextBtn" aria-label="Next artwork">
+        &#9654;
+      </button>
+    </div>
+
+    <div class="carousel-dots" id="carouselDots"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-socials">
+      <a href="https://discordapp.com/users/1364433190684721253" target="_blank" rel="noopener" aria-label="Discord">
+        <img src="images/discord.png" alt="Discord" />
+      </a>
+      <a href="https://www.instagram.com/tangyna_07/" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="images/insta.png" alt="Instagram" />
+      </a>
+      <a href="https://x.com/tangyna_07" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <img src="images/twitter.png" alt="X" />
+      </a>
+      <a href="https://www.tiktok.com/@tangyna_07" target="_blank" rel="noopener" aria-label="TikTok">
+        <img src="images/tiktok.png" alt="TikTok" />
+      </a>
+      <a href="https://ko-fi.com/tangyna07" target="_blank" rel="noopener" aria-label="Ko-fi">
+        <img src="images/kofi.png" alt="Ko-fi" />
+      </a>
+      <a href="mailto:tangyqdivine@gmail.com" aria-label="Email">
+        <img src="images/gmail.png" alt="Gmail" />
+      </a>
+    </div>
+
+    <div class="footer-info">
+      <p>© 2026 ALL RIGHTS RESERVED</p>
+      <p>DON'T REPOST / USE MY ART &amp; NO AI TRAINING</p>
+      <p><a href="mailto:tangyqdivine@gmail.com">tangyqdivine@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+    🌙
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js?v=12"></script>
+</body>
+</html>

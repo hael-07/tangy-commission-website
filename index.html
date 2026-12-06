@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tangy's Website - Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allerta&family=Caprasimo&family=Darumadrop+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #avatarCircle {
+      overflow: hidden;
+    }
+    #avatarCircle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+  </style>
+  <script>
+    const hasOAuthCallback =
+      window.location.hash.includes('access_token') ||
+      window.location.search.includes('code=') ||
+      window.location.search.includes('error=');
+    if (sessionStorage.getItem('isLoggedIn') !== 'true' && !hasOAuthCallback) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body class="home-page">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="images/sonaIcon.png" alt="Tangy's Logo" class="brand-logo" />
+      <span class="brand-name">TANGY'S<br>WEBSITE</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="active">HOME</a>
+      <a href="portfolio.html">PORTFOLIO</a>
+      <a href="commissions.html">COMMISSIONS</a>
+      <a href="commissions.html#contacts">CONTACTS</a>
+    </nav>
+
+    <div class="nav-right-controls">
+      <div class="user-menu-container">
+        <div class="user-profile" id="userProfile" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">
+          <span class="username-display" id="displayUsername">USER</span>
+          <div class="avatar-circle" id="avatarCircle">
+            <span id="avatarInitial">U</span>
+          </div>
+        </div>
+
+        <div class="user-dropdown" id="userDropdown">
+          <a href="profile.html" class="dropdown-item">ACCOUNT</a>
+          <button type="button" class="dropdown-item logout-item" id="logoutBtn">LOGOUT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <img src="images/he.png" data-light-src="images/he.png" data-dark-src="images/ruikasa.png" alt="Tangy Hero Artwork" class="hero-image" id="homeHeroImg" />
+    <div class="hero-text-right">
+      <h1>TANGY’S<br>WEBSITE</h1>
+      <p class="hero-subtitle">AN ARTIST'S HOME</p>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="about-card">
+      <span class="about-pill">ABOUT ME</span>
+
+      <div class="about-grid">
+        <div class="about-left">
+          <div class="avatar-wrapper">
+            <div class="about-avatar">
+              <img
+                src="images/bb.png"
+                data-light-src="images/bb.png"
+                data-dark-src="images/bb2.png"
+                alt="Tangy Portrait"
+                id="aboutAvatarImg"
+              />
+            </div>
+            
+            <img src="images/cute.png" alt="Tangy Mascot" class="mascot-badge" />
+          </div>
+
+          <h3 class="section-heading software-heading">SOFTWARE SKILLS</h3>
+          <div class="software-icons">
+            <img src="images/clipstudio.png" alt="Clip Studio Paint" title="Clip Studio Paint" />
+            <img src="images/procreate.jpeg" alt="Procreate" title="Procreate" />
+            <img src="images/photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop" />
+            <img src="images/figma.png" alt="Figma" title="Figma" />
+            <img src="images/ibis.png" alt="ibis Paint X" title="ibis Paint X" />
+          </div>
+        </div>
+
+        <div class="about-right">
+          <p class="call-me">CALL ME</p>
+          <h2 class="tangy-name">TANGY!</h2>
+
+          <p class="bio-text">
+            <span class="hello-lead">Hello!</span> I am Leah Nicole, or Tangy online. A
+            filipino multimedia artist who spends her entire life learning art and explores
+            illustration, animation, and website design! Experienced with freelance
+            illustration and character design commissions.
+          </p>
+
+          <h3 class="section-heading">EDUCATIONS</h3>
+          <ul class="about-list">
+            <li>
+              <strong>Bukidnon National High School</strong> - (Junior High) SPA Visual Arts
+              Graduate; (Senior High) Arts and Design Visual Arts Graduate
+            </li>
+            <li>
+              <strong>Bukidnon State University</strong> - Currently pursuing a Degree in
+              Entertainment and Multimedia Computing in Digital Animations
+            </li>
+          </ul>
+
+          <h3 class="section-heading">SKILLS</h3>
+          <ul class="about-list">
+            <li>Illustration and Character Design</li>
+            <li>Composition and Color Theory</li>
+            <li>Web Design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-socials">
+      <a href="https://discordapp.com/users/1364433190684721253" target="_blank" rel="noopener" aria-label="Discord">
+        <img src="images/discord.png" alt="Discord" />
+      </a>
+      <a href="https://www.instagram.com/tangyna_07/" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="images/insta.png" alt="Instagram" />
+      </a>
+      <a href="https://x.com/tangyna_07" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <img src="images/twitter.png" alt="X" />
+      </a>
+      <a href="https://www.tiktok.com/@tangyna_07" target="_blank" rel="noopener" aria-label="TikTok">
+        <img src="images/tiktok.png" alt="TikTok" />
+      </a>
+      <a href="https://ko-fi.com/tangyna07" target="_blank" rel="noopener" aria-label="Ko-fi">
+        <img src="images/kofi.png" alt="Ko-fi" />
+      </a>
+      <a href="mailto:tangyqdivine@gmail.com" aria-label="Email">
+        <img src="images/gmail.png" alt="Gmail" />
+      </a>
+    </div>
+
+    <div class="footer-info">
+      <p>© 2026 ALL RIGHTS RESERVED</p>
+      <p>DON'T REPOST / USE MY ART &amp; NO AI TRAINING</p>
+      <p><a href="mailto:tangyqdivine@gmail.com">tangyqdivine@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+    🌙
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js?v=12"></script>
+</body>
+</html>
