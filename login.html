@@ -75,39 +75,5 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js?v=8"></script>
-  <script>
-    (function () {
-      const SUPABASE_URL = window.SUPABASE_URL || window.supabaseUrl || '';
-      const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || window.supabaseAnonKey || '';
-      const client =
-        window.supabaseClient ||
-        (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase?.createClient
-          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-          : null);
-
-      const googleBtn = document.querySelector('.social-btn[data-provider="Google"]');
-      const formMessage = document.getElementById('formMessage');
-
-      if (!googleBtn || !client) return;
-
-      googleBtn.addEventListener('click', async function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-
-        const redirectTo = new URL('index.html', window.location.href).href;
-
-        const { error } = await client.auth.signInWithOAuth({
-          provider: 'google',
-          options: {
-            redirectTo
-          }
-        });
-
-        if (error && formMessage) {
-          formMessage.textContent = error.message;
-        }
-      }, true);
-    })();
-  </script>
 </body>
 </html>
